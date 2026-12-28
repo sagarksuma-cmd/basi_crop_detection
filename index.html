@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriBloom | Smart Farming Companion</title>
+  <style>
+    :root {
+      --green: #236b45;
+      --deep: #16452f;
+      --lime: #d9efb2;
+      --cream: #f7f8ef;
+      --ink: #20352a;
+      --muted: #68796d;
+      --white: #fff;
+      --line: #e3eadf;
+      --orange: #f3a64a;
+      --shadow: 0 12px 34px #183d2810;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 0;
+    }
+
+    header {
+      height: 76px;
+      background: #ffffffed;
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6%;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 850;
+      font-size: 22px;
+      color: var(--deep);
+      letter-spacing: -0.7px;
+    }
+
+    .logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      background: var(--green);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 21px;
+    }
+
+    nav {
+      display: flex;
+      gap: 23px;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    nav a:hover {
+      color: var(--green);
+    }
+
+    .btn {
+      padding: 11px 17px;
+      border-radius: 12px;
+      background: var(--green);
+      color: white;
+      font-weight: 750;
+      box-shadow: 0 5px 14px #236b4522;
+    }
+
+    .btn:hover {
+      background: var(--deep);
+    }
+
+    .btn.light {
+      background: #edf5e8;
+      color: var(--green);
+      box-shadow: none;
+    }
+
+    .btn.small {
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+
+    main {
+      max-width: 1160px;
+      margin: auto;
+      padding: 34px 24px 70px;
+    }
+
+    .hero {
+      background: linear-gradient(115deg, #174b33, #2d8051);
+      color: white;
+      border-radius: 28px;
+      padding: 45px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+      color: #d7efbd;
+      font-weight: 800;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 5vw, 55px);
+      line-height: 1.04;
+      letter-spacing: -2px;
+      margin: 13px 0;
+    }
+
+    .hero p {
+      color: #e1f0e4;
+      line-height: 1.7;
+      max-width: 570px;
+    }
+
+    .hero .btn {
+      background: #e2f3c8;
+      color: #194a31;
+      margin-top: 10px;
+      box-shadow: none;
+    }
+
+    .hero-art {
+      display: grid;
+      place-items: center;
+      font-size: 125px;
+      position: relative;
+    }
+
+    .sun {
+      position: absolute;
+      width: 205px;
+      height: 205px;
+      border-radius: 50%;
+      background: #d8efb32c;
+      right: 10%;
+      top: 8%;
+    }
+
+    .hero-art span {
+      z-index: 1;
+      filter: drop-shadow(0 12px 9px #092b1c44);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 38px 0 17px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 25px;
+      letter-spacing: -0.7px;
+    }
+
+    .section-head p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .feature-icon {
+      width: 45px;
+      height: 45px;
+      border-radius: 14px;
+      background: #edf6e7;
+      display: grid;
+      place-items: center;
+      font-size: 23px;
+    }
+
+    .card h3 {
+      margin: 14px 0 7px;
+      font-size: 18px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .panel {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 25px;
+      box-shadow: var(--shadow);
+      margin-top: 18px;
+    }
+
+    .two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 750;
+      margin-bottom: 7px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: 1px solid #dce6d9;
+      border-radius: 11px;
+      padding: 12px;
+      background: #fbfcf9;
+      outline: none;
+      color: var(--ink);
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: #64a77b;
+      box-shadow: 0 0 0 3px #64a77b20;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .note {
+      background: #f1f7eb;
+      border-left: 4px solid #80ae60;
+      border-radius: 9px;
+      padding: 12px 14px;
+      color: #50644e;
+      font-size: 13px;
+      line-height: 1.5;
+      margin: 15px 0;
+    }
+
+    .result {
+      display: none;
+      background: #f3f8ed;
+      border: 1px solid #dbe9ce;
+      border-radius: 15px;
+      padding: 17px;
+      margin-top: 17px;
+    }
+
+    .result h3 {
+      margin: 0 0 8px;
+      color: var(--deep);
+    }
+
+    .result ul {
+      padding-left: 20px;
+      line-height: 1.7;
+      margin-bottom: 0;
+    }
+
+    .plant-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 17px;
+    }
+
+    .plant {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      background: #fff;
+    }
+
+    .plant .emoji {
+      font-size: 32px;
+    }
+
+    .plant h3 {
+      margin: 8px 0 3px;
+    }
+
+    .plant small {
+      color: var(--muted);
+    }
+
+    .plant .due {
+      font-size: 13px;
+      margin: 10px 0;
+      color: #a15b1b;
+      font-weight: 700;
+    }
+
+    .reminder-list {
+      margin-top: 14px;
+    }
+
+    .reminder {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--line);
+      padding: 12px 0;
+      font-size: 14px;
+    }
+
+    .reminder:last-child {
+      border: 0;
+    }
+
+    footer {
+      background: #153f2c;
+      color: #e7f1e7;
+      padding: 35px 6%;
+      margin-top: 20px;
+    }
+
+    .foot {
+      max-width: 1110px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .foot p {
+      color: #c4d7c8;
+      font-size: 13px;
+    }
+
+    .team {
+      font-weight: 700;
+      color: #e4f2d4;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #10281dcc;
+      z-index: 10;
+      place-items: center;
+      padding: 18px;
+    }
+
+    .modal.show {
+      display: grid;
+    }
+
+    .modal-box {
+      background: white;
+      border-radius: 22px;
+      padding: 28px;
+      width: min(420px, 100%);
+      box-shadow: 0 20px 70px #0004;
+    }
+
+    .modal-box h2 {
+      margin-top: 0;
+    }
+
+    .modal-box .field {
+      margin: 14px 0;
+    }
+
+    .modal-box .btn {
+      width: 100%;
+    }
+
+    .close {
+      float: right;
+      background: #edf3e9;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      color: var(--green);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #173f2d;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 12px;
+      display: none;
+      z-index: 20;
+      font-size: 14px;
+    }
+
+    @media (max-width: 800px) {
+      nav {
+        gap: 12px;
+      }
+
+      nav a {
+        display: none;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 30px;
+      }
+
+      .hero-art {
+        display: none;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .two {
+        grid-template-columns: 1fr;
+      }
+
+      .plant-list {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      header {
+        padding: 0 4%;
+        height: 66px;
+      }
+
+      .brand {
+        font-size: 19px;
+      }
+
+      main {
+        padding: 22px 15px 50px;
+      }
+
+      .hero {
+        border-radius: 20px;
+        padding: 27px 22px;
+      }
+
+      .hero h1 {
+        font-size: 37px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field.full {
+        grid-column: auto;
+      }
+
+      .plant-list {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .panel {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">🌱</div>
+      AgriBloom
+    </div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#crop">Crop advisor</a>
+      <a href="#care">Plant care</a>
+      <a href="#labs">Soil labs</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="btn small" id="authButton" onclick="openAuth()">Sign in</button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div>
+        <div class="eyebrow">A smarter way to grow</div>
+        <h1>Grow with care.<br>Harvest with confidence.</h1>
+        <p>One friendly place to explore crop choices, understand soil nutrients and remember the little things your plants need every day.</p>
+        <a class="btn" href="#crop" style="display:inline-block;text-decoration:none">Explore crop advisor ↗</a>
+      </div>
+      <div class="hero-art">
+        <div class="sun"></div>
+        <span>🌾</span>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <div>
+        <h2>Your farming companion</h2>
+        <p>Useful tools for every stage of growing.</p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <div class="feature-icon">🧪</div>
+        <h3>Soil &amp; NPK insights</h3>
+        <p>Enter nitrogen (N), phosphorus (P), potassium (K), temperature and rainfall to explore possible crop matches.</p>
+      </article>
+      <article class="card">
+        <div class="feature-icon">🌿</div>
+        <h3>Plant-care reminders</h3>
+        <p>Add plants and set watering or care reminders that fit your routine.</p>
+      </article>
+      <article class="card">
+        <div class="feature-icon">📍</div>
+        <h3>Find soil-testing labs</h3>
+        <p>Look for nearby soil-testing laboratories and get your soil tested for more reliable advice.</p>
+      </article>
+    </div>
+
+    <section id="crop">
+      <div class="section-head">
+        <div>
+          <h2>🌾 Crop recommendation</h2>
+          <p>Enter your field details to see an educational crop suggestion.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="form-grid">
+          <div class="field">
+            <label for="nitrogen">Nitrogen (N) value</label>
+            <input id="nitrogen" type="number" min="0" max="300" placeholder="e.g. 80">
+          </div>
+          <div class="field">
+            <label for="phosphorus">Phosphorus (P) value</label>
+            <input id="phosphorus" type="number" min="0" max="300" placeholder="e.g. 45">
+          </div>
+          <div class="field">
+            <label for="potassium">Potassium (K) value</label>
+            <input id="potassium" type="number" min="0" max="300" placeholder="e.g. 40">
+          </div>
+          <div class="field">
+            <label for="temperature">Temperature (°C)</label>
+            <input id="temperature" type="number" min="-5" max="60" placeholder="e.g. 26">
+          </div>
+          <div class="field">
+            <label for="rainfall">Expected rainfall (mm)</label>
+            <input id="rainfall" type="number" min="0" max="2000" placeholder="e.g. 100">
+          </div>
+          <div class="field">
+            <label for="ph">Soil pH (optional)</label>
+            <input id="ph" type="number" min="0" max="14" step="0.1" placeholder="e.g. 6.5">
+          </div>
+          <div class="field full">
+            <label for="region">Location / district (optional)</label>
+            <input id="region" placeholder="e.g. Ramanagara, Karnataka">
+          </div>
+        </div>
+
+        <div class="note">
+          <b>Important:</b> This is a classroom/demo rule-based tool, not a validated agronomy model. NPK units and soil-test methods vary. For actual planting decisions, use a local soil laboratory report and advice from an agriculture officer/KVK. Live weather data is not connected in this prototype.
+        </div>
+
+        <button class="btn" onclick="recommendCrop()">Get crop suggestion</button>
+        <div class="result" id="cropResult" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="care">
+      <div class="section-head">
+        <div>
+          <h2>🪴 Plant-care reminder</h2>
+          <p>Add plants and create reminders for watering, feeding or other care.</p>
+        </div>
+      </div>
+
+      <div class="two">
+        <div class="panel" style="margin-top:0">
+          <h3 style="margin-top:0">Add a plant</h3>
+          <div class="field">
+            <label for="plantName">Plant name</label>
+            <input id="plantName" placeholder="e.g. Tulsi, Rose, Tomato">
+          </div>
+          <div class="form-grid" style="margin-top:13px">
+            <div class="field">
+              <label for="plantType">Plant type</label>
+              <select id="plantType">
+                <option>Indoor</option>
+                <option>Outdoor</option>
+                <option>Vegetable</option>
+                <option>Herb</option>
+                <option>Flower</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="careTask">Reminder</label>
+              <select id="careTask">
+                <option>Watering</option>
+                <option>Fertilizing</option>
+                <option>Pruning</option>
+                <option>Check for pests</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="careDate">Next reminder date</label>
+              <input id="careDate" type="date">
+            </div>
+            <div class="field">
+              <label for="careTime">Reminder time</label>
+              <input id="careTime" type="time" value="08:00">
+            </div>
+          </div>
+          <button class="btn" style="margin-top:15px" onclick="addPlant()">＋ Add reminder</button>
+          <p style="font-size:12px;color:var(--muted);line-height:1.5">
+            Reminders are saved in this browser on this device. This demo does not send push notifications.
+          </p>
+        </div>
+
+        <div class="panel" style="margin-top:0">
+          <h3 style="margin-top:0">Your reminder list</h3>
+          <div id="reminderList" class="reminder-list">
+            <p style="color:var(--muted);font-size:14px">No reminders yet. Add your first plant.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="plantCards" class="plant-list"></div>
+    </section>
+
+    <section id="labs">
+      <div class="section-head">
+        <div>
+          <h2>🧭 Nearby soil-testing laboratories</h2>
+          <p>Find a lab to test soil nutrients and pH before choosing a crop.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <p style="color:var(--muted);line-height:1.6;margin-top:0">
+          A soil test can help you understand nutrient levels and soil condition. Search for a soil-testing laboratory near your current area or enter a town/district.
+        </p>
+        <div class="form-grid">
+          <div class="field">
+            <label for="labLocation">Town / district</label>
+            <input id="labLocation" placeholder="e.g. Kanakapura, Karnataka">
+          </div>
+          <div style="display:flex;align-items:end">
+            <button class="btn" onclick="findLabs()">Find nearby labs ↗</button>
+          </div>
+        </div>
+        <div class="note">
+          This opens a map search for soil-testing laboratories. Please call the laboratory to confirm services, timings, sample quantity and fees before visiting.
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-head">
+        <div>
+          <h2>💬 Contact centre</h2>
+          <p>Send a question or report a problem with the application.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <form onsubmit="sendContact(event)" class="form-grid">
+          <div class="field">
+            <label for="contactName">Your name</label>
+            <input id="contactName" required placeholder="Enter your name">
+          </div>
+          <div class="field">
+            <label for="contactEmail">Email</label>
+            <input id="contactEmail" type="email" required placeholder="you@example.com">
+          </div>
+          <div class="field full">
+            <label for="contactTopic">What do you need help with?</label>
+            <select id="contactTopic">
+              <option>Crop recommendation</option>
+              <option>Plant-care reminder</option>
+              <option>Finding a soil lab</option>
+              <option>Technical problem</option>
+              <option>Other question</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="contactMessage">Message</label>
+            <textarea id="contactMessage" rows="4" required placeholder="Tell us how we can help..."></textarea>
+          </div>
+          <div class="field full">
+            <button class="btn" type="submit">Submit message</button>
+            <p style="font-size:12px;color:var(--muted)">
+              Demo form: it displays a confirmation but does not send email until connected to a backend.
+            </p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot">
+      <div>
+        <div class="brand" style="color:white">
+          <div class="logo" style="background:#d9efb2;color:#174b33">🌱</div>
+          AgriBloom
+        </div>
+        <p>Simple tools for thoughtful growing.</p>
+      </div>
+      <div>
+        <div class="team">Project team</div>
+        <p>Lanchana · Poorvi · Shuchith G.</p>
+        <p>© 2026 AgriBloom — Student project prototype</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal" id="authModal">
+    <div class="modal-box">
+      <button class="close" onclick="closeAuth()">×</button>
+      <h2 id="authTitle">Welcome back 🌱</h2>
+      <p style="color:var(--muted);font-size:14px">Sign in to this demo application.</p>
+      <div class="field">
+        <label for="userName">Name</label>
+        <input id="userName" placeholder="Your name">
+      </div>
+      <div class="field">
+        <label for="userEmail">Email</label>
+        <input id="userEmail" type="email" placeholder="you@example.com">
+      </div>
+      <button class="btn" onclick="signIn()">Sign in</button>
+      <p style="font-size:12px;color:var(--muted);line-height:1.5">
+        Prototype sign-in only. For a real public website, connect secure authentication (such as Firebase Authentication); do not store passwords in browser storage.
+      </p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+
+    function toast(message) {
+      const t = $('toast');
+      t.textContent = message;
+      t.style.display = 'block';
+      setTimeout(() => {
+        t.style.display = 'none';
+      }, 2800);
+    }
+
+    function openAuth() {
+      $('authModal').classList.add('show');
+    }
+
+    function closeAuth() {
+      $('authModal').classList.remove('show');
+    }
+
+    function updateAuth() {
+      const user = localStorage.getItem('agribloomUser');
+      $('authButton').textContent = user ? 'Sign out' : 'Sign in';
+      $('authButton').onclick = user ? signOut : openAuth;
+    }
+
+    function signIn() {
+      const name = $('userName').value.trim();
+      const email = $('userEmail').value.trim();
+      if (!name || !email) {
+        toast('Please enter your name and email.');
+        return;
+      }
+      localStorage.setItem('agribloomUser', name);
+      closeAuth();
+      updateAuth();
+      toast('Welcome, ' + name + '!');
+    }
+
+    function signOut() {
+      localStorage.removeItem('agribloomUser');
+      updateAuth();
+      toast('You have signed out.');
+    }
+
+    function recommendCrop() {
+      const n = Number($('nitrogen').value);
+      const p = Number($('phosphorus').value);
+      const k = Number($('potassium').value);
+      const t = Number($('temperature').value);
+      const r = Number($('rainfall').value);
+      const ids = ['nitrogen', 'phosphorus', 'potassium', 'temperature', 'rainfall'];
+
+      if (ids.some(id => $(id).value === '')) {
+        toast('Please fill N, P, K, temperature and rainfall.');
+        return;
+      }
+
+      if ([n, p, k, t, r].some(v => !Number.isFinite(v) || v < 0) || t > 60 || r > 2000) {
+        toast('Please enter valid values.');
+        return;
+      }
+
+      let crop;
+      let why;
+
+      if (t >= 20 && t <= 35 && r >= 100) {
+        crop = 'Rice (paddy)';
+        why = 'Warm conditions and higher rainfall can suit paddy, provided water availability and field conditions are appropriate.';
+      } else if (t >= 20 && t <= 32 && r >= 40 && r < 100) {
+        crop = 'Maize';
+        why = 'Warm conditions and moderate rainfall may suit maize when drainage and soil conditions are suitable.';
+      } else if (t >= 15 && t <= 30 && r < 40) {
+        crop = 'Millets (such as ragi)';
+        why = 'Millets can be a useful option in some lower-rainfall areas, depending on local variety and soil.';
+      } else if (t >= 15 && t <= 30) {
+        crop = 'Pulses (such as green gram)';
+        why = 'Some pulses can suit moderate temperatures; select a variety based on season and local advice.';
+      } else {
+        crop = 'Seek a local crop assessment';
+        why = 'The entered temperature/rainfall combination is outside these simple demo rules.';
+      }
+
+      const ph = $('ph').value;
+      let nutrient = 'Your NPK values: N ' + n + ', P ' + p + ', K ' + k + '.';
+      if (ph !== '') {
+        nutrient += ' Soil pH entered: ' + ph + '.';
+      }
+
+      $('cropResult').style.display = 'block';
+      $('cropResult').innerHTML =
+        '<h3>Suggested crop to explore: ' + crop + '</h3>' +
+        '<p>' + why + '</p>' +
+        '<p>' + nutrient + '</p>' +
+        '<p><b>Next step:</b> Take a soil-test report to your nearest agriculture office or soil-testing lab. This demo does not calculate nutrient sufficiency or fertilizer doses.</p>';
+    }
+
+    function getPlants() {
+      try {
+        return JSON.parse(localStorage.getItem('agribloomPlants') || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function savePlants(items) {
+      localStorage.setItem('agribloomPlants', JSON.stringify(items));
+    }
+
+    function addPlant() {
+      const name = $('plantName').value.trim();
+      const date = $('careDate').value;
+      const task = $('careTask').value;
+      const time = $('careTime').value;
+      const type = $('plantType').value;
+
+      if (!name || !date) {
+        toast('Enter a plant name and reminder date.');
+        return;
+      }
+
+      const items = getPlants();
+      items.push({ id: Date.now(), name, date, task, time, type });
+      savePlants(items);
+      $('plantName').value = '';
+      renderPlants();
+      toast('Plant reminder added!');
+    }
+
+    function removePlant(id) {
+      savePlants(getPlants().filter(p => p.id !== id));
+      renderPlants();
+      toast('Reminder removed.');
+    }
+
+    function renderPlants() {
+      const items = getPlants();
+      const list = $('reminderList');
+      const cards = $('plantCards');
+
+      if (!items.length) {
+        list.innerHTML = '<p style="color:var(--muted);font-size:14px">No reminders yet. Add your first plant.</p>';
+        cards.innerHTML = '';
+        return;
+      }
+
+      items.sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+
+      list.innerHTML = items
+        .map(
+          p =>
+            `<div class="reminder"><div><b>${escapeHTML(p.name)}</b><br><span style="color:var(--muted)">${escapeHTML(p.task)} · ${p.date} at ${p.time}</span></div><button class="btn light small" onclick="removePlant(${p.id})">Remove</button></div>`
+        )
+        .join('');
+
+      cards.innerHTML = items
+        .map(
+          p =>
+            `<article class="plant"><div class="emoji">🪴</div><h3>${escapeHTML(p.name)}</h3><small>${escapeHTML(p.type)}</small><div class="due">🔔 ${escapeHTML(p.task)} · ${p.date}</div></article>`
+        )
+        .join('');
+    }
+
+    function escapeHTML(s) {
+      return String(s).replace(/[&<>"']/g, c => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[c]));
+    }
+
+    function findLabs() {
+      const loc = $('labLocation').value.trim();
+      const q = 'soil testing laboratory' + (loc ? ' near ' + loc : ' near me');
+      window.open('https://www.google.com/maps/search/' + encodeURIComponent(q), '_blank', 'noopener');
+    }
+
+    function sendContact(e) {
+      e.preventDefault();
+      toast('Thank you! Demo message received on this page. Connect a backend to deliver it to the team.');
+      e.target.reset();
+    }
+
+    updateAuth();
+    renderPlants();
+
+    if (!$('careDate').value) {
+      const d = new Date();
+      $('careDate').value = d.toISOString().slice(0, 10);
+    }
+  </script>
+</body>
+</html>
